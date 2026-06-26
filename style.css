@@ -1,0 +1,183 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#050816;
+}
+
+#stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:10;
+}
+
+#title{
+    font-size:60px;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+}
+
+#name{
+    margin-top:15px;
+    font-size:70px;
+    color:#ff5ea8;
+    text-shadow:
+        0 0 10px #ff5ea8,
+        0 0 20px #ff5ea8,
+        0 0 40px #ff5ea8;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:1s;
+}
+
+#message{
+    margin-top:25px;
+    font-size:22px;
+    line-height:35px;
+    opacity:0;
+    animation:fadeIn 2s forwards;
+    animation-delay:2s;
+}
+
+#btn{
+
+    margin-top:35px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff4d94;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    transition:.3s;
+
+    opacity:0;
+
+    animation:fadeIn 2s forwards;
+
+    animation-delay:3s;
+}
+
+#btn:hover{
+
+    transform:scale(1.08);
+
+    background:#ff2f7f;
+
+}
+
+.heart{
+
+    width:120px;
+
+    height:120px;
+
+    background:#ff3366;
+
+    margin:40px auto;
+
+    position:relative;
+
+    transform:rotate(-45deg);
+
+    animation:beat 1s infinite;
+
+    box-shadow:
+        0 0 20px #ff3366,
+        0 0 40px #ff3366,
+        0 0 80px #ff3366;
+
+}
+
+.heart::before{
+
+    content:"";
+
+    width:120px;
+
+    height:120px;
+
+    background:#ff3366;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:-60px;
+
+    left:0;
+
+}
+
+.heart::after{
+
+    content:"";
+
+    width:120px;
+
+    height:120px;
+
+    background:#ff3366;
+
+    border-radius:50%;
+
+    left:60px;
+
+    position:absolute;
+
+}
+
+@keyframes beat{
+
+    0%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+    50%{
+        transform:rotate(-45deg) scale(1.15);
+    }
+
+    100%{
+        transform:rotate(-45deg) scale(1);
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
